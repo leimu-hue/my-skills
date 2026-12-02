@@ -20,9 +20,16 @@
 
 | Skill | 说明 | 来源 | 同步 |
 |---|---|---|---|
+| `defuddle` | Defuddle CLI 从 HTML 页面提取干净 Markdown | 远端 | ✓ |
 | `doc-generator` | 文档生成器，支持需求规格、概要设计、详细设计等核心文档及完整文档套件 | 本地 | ✓ |
 | `java-coding-standards-lite` | Java 编码规范，面向 Spring / MyBatis / JPA / 并发等企业级 Java 项目的轻量规范 | 本地 | ✓ |
+| `json-canvas` | 创建/编辑 JSON Canvas（.canvas）节点、连线、分组，制作脑图/流程图 | 远端 | ✓ |
 | `jvm-heap-dump-analysis` | JVM 堆转储分析，配合 Eclipse MAT 批处理 + 全量 HPROF 扫描，按元信息 → 活对象 → 分配构成 → 顶占 → 判定分析 .hprof | 本地 | ✓ |
+| `knap` | Knap CLI 按模板与 JSON/CSV 数据渲染、批量生成 Markdown 笔记 | 远端 | ✓ |
+| `obsidian-bases` | 创建/编辑 Obsidian Bases（.base）视图、筛选、公式与汇总 | 远端 | ✓ |
+| `obsidian-cli` | Obsidian CLI 操作 vault：读写/搜索/管理笔记、任务、属性，支持插件与主题开发调试 | 远端 | ✓ |
+| `obsidian-headless` | Obsidian Headless（ob）无桌面同步与发布 vault，适用于服务器/CI/终端 | 远端 | ✓ |
+| `obsidian-markdown` | Obsidian 风格 Markdown：wikilink、嵌入、callout、属性等语法的创建与编辑 | 远端 | ✓ |
 | `open-code-review-delegate` | OCR 委派式代码审查，复用宿主 Agent 的模型审查工作区改动 / PR / commit / 分支对比，无需独立 LLM Key | 远端 | ✓ |
 | `react-best-practices` | React / Next.js 性能优化指南（来自 Vercel Engineering），覆盖组件、数据获取、包体优化等 | 远端 | ✓ |
 | `readonly-db-query` | 只读数据库查询 CLI，支持 SQLite / MySQL / PostgreSQL，三层防护拒绝写操作，多库配置 | 本地 | ✓ |

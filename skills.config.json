@@ -22,6 +22,14 @@
       "paths": [
         "skills/open-code-review-delegate"
       ]
+    },
+    {
+      "name": "obsidianmd",
+      "repo": "https://github.com/obsidianmd/obsidian-skills.git",
+      "ref": "main",
+      "paths": [
+        "plugins/obsidian/skills"
+      ]
     }
   ],
   "links": [
@@ -36,7 +44,14 @@
         "stop-slop-zh",
         "unit-integration-testing",
         "jvm-heap-dump-analysis",
-        "open-code-review-delegate"
+        "open-code-review-delegate",
+        "defuddle",
+        "json-canvas",
+        "knap",
+        "obsidian-bases",
+        "obsidian-cli",
+        "obsidian-headless",
+        "obsidian-markdown"
       ],
       "targets": [
         "~/.agents/skills"
