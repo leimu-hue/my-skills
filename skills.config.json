@@ -30,6 +30,22 @@
       "paths": [
         "plugins/obsidian/skills"
       ]
+    },
+    {
+      "// npx": "npx 来源：不克隆仓库，直接跑官方安装命令；paths 指安装产物里的技能位置",
+      "name": "modern-web-guidance",
+      "npx": "modern-web-guidance@latest install --agent universal -y --copy",
+      "paths": [
+        ".agents/skills"
+      ]
+    },
+    {
+      "// npx": "ant-design：npm 包名是 @ant-design/cli；setup 会把自带 skill 写到 .agents/skills/antd",
+      "name": "ant-design",
+      "npx": "@ant-design/cli setup --client codex --mode skill",
+      "paths": [
+        ".agents/skills"
+      ]
     }
   ],
   "links": [
@@ -45,6 +61,8 @@
         "unit-integration-testing",
         "jvm-heap-dump-analysis",
         "open-code-review-delegate",
+        "modern-web-guidance",
+        "antd",
         "defuddle",
         "json-canvas",
         "knap",

@@ -74,7 +74,7 @@ node sync-skills.mjs all
 
 | 命令 | 说明 |
 |---|---|
-| `pull` | 按 `sources` 从各仓库拉取指定目录/技能到本地技能目录 |
+| `pull` | 按 `sources` 从各仓库（或 `npx` 安装命令）拉取指定目录/技能到本地技能目录 |
 | `link` | 将本地技能软连接到目标 Agent 目录（幂等，可重复执行） |
 | `unlink` | 移除由本工具创建的软连接（真实目录不会被删除） |
 | `status` | 查看本地技能、以及每个目标目录的链接状态 |
@@ -112,7 +112,10 @@ node sync-skills.mjs unlink --agents pi            # 清理 pi 目录下的链�
 node sync-skills.mjs status --agents claude        # 查看某 agent 的链接状态
 ```
 
-> **优先级**：命令行只要出现 `--agents` / `--target` / `--skills` / 位置技能参数，就完全以命令行为准；否则使用配置文件中的 `links[]`。`link` 未显式指定技能时，默认处理本地全部技能（含 `SKILL.md` 的目录）。
+> **优先级**：`--agents` / `--target` 决定目标，`--skills` / 位置技能参数决定技能。
+> - 只给 `--skills`：目标仍取配置 `links[]`，只是把要处理的技能换成你指定的这几个。
+> - 给了 `--agents` / `--target`：完全以命令行为准；此时不写技能就处理本地全部技能。
+> - 什么都不给：按配置 `links[]` 原样执行。
 
 ### 内置 Agent 预设（均为用户级目录）
 
@@ -147,6 +150,11 @@ node sync-skills.mjs status --agents claude        # 查看某 agent 的链接�
         "skills/engineering/tdd",                    // 单个技能：只同步这一个
         { "path": "skills/foo/bar", "as": "my-custom-name" } // 单个技能且改名
       ]
+    },
+    {
+      "name": "modern-web-guidance",   // 用 npx 安装器下载，不克隆仓库
+      "npx": "modern-web-guidance@latest install --agent universal -y --copy",
+      "paths": [".agents/skills"]      // 安装产物里的技能位置；npx 来源默认就是它
     }
   ],
   "links": [
@@ -183,6 +191,42 @@ node sync-skills.mjs status --agents claude        # 查看某 agent 的链接�
 - 使用浅克隆（`--depth 1`），缓存位于 `.skills-cache/`，重复执行会复用并更新。
 - 发现技能时会自动跳过 `.git` 和隐藏目录；遇到含 `SKILL.md` 的目录即视为技能，不再向下递归。
 - 每个落地目录会被**整体替换**为远端最新版本（先删旧再复制），不会残留陈旧文件。
+
+### npx 来源（不克隆仓库）
+
+有些技能由官方 CLI 直接分发（例如 Chrome 团队的 Modern Web Guidance）。这类来源
+把 `repo` 换成 `npx` 即可，省掉克隆整个仓库：
+
+```jsonc
+{
+  "name": "modern-web-guidance",
+  "npx": "modern-web-guidance@latest install --agent universal -y --copy",
+  "paths": [".agents/skills"]
+}
+```
+
+pull 时的流程：
+
+1. 在 `.skills-cache/<name>/` 这个干净目录里执行该命令（脚本会自动补 `npx -y`）；
+2. 从 `paths`（npx 来源默认 `.agents/skills`）发现技能；
+3. 按目录名复制到本地技能目录，之后照常用 `link` 挂到各 Agent。
+
+可用字段：
+
+| 字段 | 说明 |
+|---|---|
+| `npx` | 命令字符串或数组；写成 `"npx xxx"` 也行（会自动去重） |
+| `args` | 追加到命令末尾的参数数组（可选） |
+| `env` | 追加到子进程的环境变量对象（可选，如 `{ "DISABLE_TELEMETRY": "1" }`） |
+| `paths` | 安装产物里的技能位置，默认 `[".agents/skills"]` |
+| `dest` | 落地根目录，默认取 `skillsDir` |
+
+注意：
+
+- 命令必须能**非交互**跑完，记得带上安装器自己的 `-y/--yes`（上例中的第二个 `-y`）；
+  `--copy` 建议保留，避免安装器用软链指向临时目录。
+- 每次 pull 都会先清空该来源的缓存目录再重装，确保拿到的是最新版本。
+- `--dry-run` 只打印将要执行的命令和落地计划，不会真的安装。
 
 ### 软连接行为
 
