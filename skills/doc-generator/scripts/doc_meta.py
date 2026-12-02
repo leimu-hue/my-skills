@@ -5,8 +5,7 @@
 规则与 SKILL.md 的"版本管理/元信息获取"保持一致，仅使用 Python 标准库。
 
 用法:
-    python doc_meta.py [项目目录] [--log N]     # Windows
-    python3 doc_meta.py [项目目录] [--log N]    # Linux/macOS
+    python3 doc_meta.py [项目目录] [--log N]    # 无 python3 命令的环境改用 python
 
 输出示例 (JSON):
     {
