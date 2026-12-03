@@ -32,6 +32,15 @@
       ]
     },
     {
+      "name": "anthropics",
+      "repo": "https://github.com/anthropics/skills.git",
+      "ref": "main",
+      "// paths": "写目录=自动同步其下所有技能；写单个技能目录=只同步该技能；也可用 { path, as } 改名",
+      "paths": [
+        "skills/frontend-design"
+      ]
+    },
+    {
       "// npx": "npx 来源：不克隆仓库，直接跑官方安装命令；paths 指安装产物里的技能位置",
       "name": "modern-web-guidance",
       "npx": "modern-web-guidance@latest install --agent universal -y --copy",
@@ -80,6 +89,7 @@
         "unit-integration-testing",
         "jvm-heap-dump-analysis",
         "open-code-review-delegate",
+        "frontend-design",
         "modern-web-guidance",
         "antd",
         "use-x-chat",
