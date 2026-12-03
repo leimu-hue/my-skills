@@ -49,15 +49,14 @@ def run_git(args, cwd):
 
 
 def get_author(project_dir):
-    """作者三级优先级：当前用户 -> Git 提交作者 -> 置空。"""
+    """作者优先级：Git 配置用户名 -> 系统当前用户 -> 置空。"""
+    git_author = run_git(["config", "user.name"], project_dir)
+    if git_author:
+        return git_author.strip()
     try:
-        author = (getpass.getuser() or "").strip()
+        return (getpass.getuser() or "").strip()
     except Exception:
-        author = ""
-    if author:
-        return author
-    git_author = run_git(["log", "-1", "--format=%an"], project_dir)
-    return git_author or ""
+        return ""
 
 
 def get_version(now, is_repo, commit_count):
