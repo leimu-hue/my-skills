@@ -55,6 +55,16 @@
       "paths": [
         "packages/x-skill/skills-zh"
       ]
+    },
+    {
+      "// repo": "Matt Pocock 的技能库（mattpocock/skills），这里只同步 productivity 分类下的 grill-me",
+      "name": "mattpocock-skills",
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "main",
+      "paths": [
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling"
+      ]
     }
   ],
   "links": [
@@ -84,7 +94,9 @@
         "obsidian-bases",
         "obsidian-cli",
         "obsidian-headless",
-        "obsidian-markdown"
+        "obsidian-markdown",
+        "grill-me",
+        "grilling"
       ],
       "targets": [
         "~/.agents/skills"

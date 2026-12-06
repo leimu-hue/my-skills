@@ -22,6 +22,8 @@
 |---|---|---|---|
 | `defuddle` | Defuddle CLI 从 HTML 页面提取干净 Markdown | 远端 | ✓ |
 | `doc-generator` | 文档生成器，支持需求规格、概要设计、详细设计等核心文档及完整文档套件 | 本地 | ✓ |
+| `grill-me` | 穿透式追问：把计划、决策或想法问到没有含糊假设为止（显式触发，实际逻辑由 `grilling` 承载） | 远端 | ✓ |
+| `grilling` | 以设计树分轮次追问用户，逐轮收敛计划/决策/想法，直到双方理解一致 | 远端 | ✓ |
 | `java-coding-standards-lite` | Java 编码规范，面向 Spring / MyBatis / JPA / 并发等企业级 Java 项目的轻量规范 | 本地 | ✓ |
 | `json-canvas` | 创建/编辑 JSON Canvas（.canvas）节点、连线、分组，制作脑图/流程图 | 远端 | ✓ |
 | `jvm-heap-dump-analysis` | JVM 堆转储分析，配合 Eclipse MAT 批处理 + 全量 HPROF 扫描，按元信息 → 活对象 → 分配构成 → 顶占 → 判定分析 .hprof | 本地 | ✓ |
