@@ -38,7 +38,13 @@
 | `skill-creator-rule` | 创建、编写、更改技能需要遵守的规约 | 本地 | - |
 | `stop-slop-zh` | 去除中文文本里的 AI 生成痕迹，让散文、文案、博客等更自然、更像真人写 | 本地 | ✓ |
 | `unit-integration-testing` | 单元测试与集成测试，提供可复制模板与 Java/仓颉测试 API 事实 | 本地 | ✓ |
+| `use-x-chat` | 讲解 useXChat Hook：自定义 Provider 集成、消息管理、错误处理、多会话 | 远端 | ✓ |
 | `web-design-guidelines` | Web 界面规范审查，对照 Web Interface Guidelines 检查 UI / 可访问性 / UX 设计 | 远端 | ✓ |
+| `x-card` | `@ant-design/x-card` 动态渲染富交互 UI：Box/Card、A2UI 命令、数据绑定、Catalog、Actions | 远端 | ✓ |
+| `x-chat-provider` | 自定义 Chat Provider，把任意流式接口适配为 Ant Design X 标准格式 | 远端 | ✓ |
+| `x-components` | 用 `@ant-design/x` 组件库构建 AI 对话 UI：Bubble、Sender、Conversations、Prompts 等 | 远端 | ✓ |
+| `x-markdown` | `@ant-design/x-markdown` Markdown 渲染：流式输出、组件映射、插件、主题 | 远端 | ✓ |
+| `x-request` | XRequest 的实际配置与使用，基于官方文档的配置说明 | 远端 | ✓ |
 
 ---
 

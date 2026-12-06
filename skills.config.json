@@ -46,6 +46,15 @@
       "paths": [
         ".agents/skills"
       ]
+    },
+    {
+      "// repo": "Ant Design X 官方技能库（npm: @ant-design/x-skill）；skills=英文版、skills-zh=中文版，这里同步中文版",
+      "name": "ant-design-x-skill",
+      "repo": "https://github.com/ant-design/x.git",
+      "ref": "main",
+      "paths": [
+        "packages/x-skill/skills-zh"
+      ]
     }
   ],
   "links": [
@@ -63,6 +72,12 @@
         "open-code-review-delegate",
         "modern-web-guidance",
         "antd",
+        "use-x-chat",
+        "x-card",
+        "x-chat-provider",
+        "x-components",
+        "x-markdown",
+        "x-request",
         "defuddle",
         "json-canvas",
         "knap",
