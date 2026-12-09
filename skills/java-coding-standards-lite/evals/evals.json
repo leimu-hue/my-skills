@@ -111,6 +111,18 @@
         "record 放在 dto 或对应包中",
         "Service 类中只包含业务逻辑方法"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "审查以下 Java 类的成员排列并修正：\n\n```java\n@Service\npublic class OrderService {\n    private final OrderRepository orderRepository;\n\n    private Order buildOrder(OrderCreateCommand cmd) { ... }\n\n    public Order createOrder(OrderCreateCommand cmd) {\n        return orderRepository.save(buildOrder(cmd));\n    }\n\n    public Order getOrder(Long id) {\n        return orderRepository.findById(id).orElseThrow();\n    }\n\n    private static final int MAX_RETRY_COUNT = 3;\n}\n```\n\n项目未配置成员顺序的 Checkstyle 规则。",
+      "expected_output": "按 静态常量 → 实例字段 → 构造器 → public 方法 → private 方法 的顺序重排",
+      "expectations": [
+        "static final 常量 MAX_RETRY_COUNT 移到类顶部、实例字段之前",
+        "实例字段 orderRepository 紧随静态常量之后",
+        "public 方法 createOrder、getOrder 位于所有 private 方法之前",
+        "private 方法 buildOrder 位于所有 public 方法之后",
+        "指出原有排列的问题：private 方法出现在 public 方法上方，读者先看到实现细节而非对外契约"
+      ]
     }
   ]
 }

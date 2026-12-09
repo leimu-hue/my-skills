@@ -28,7 +28,7 @@ license: MIT
 
 ## 工作方式
 
-1. 确认 Java 版本（`pom.xml` / `build.gradle`），跟随附近 2-3 个类的本地风格
+1. 确认 Java 版本（`pom.xml` / `build.gradle`），跟随附近 2-3 个类的本地风格。例外：类成员排列顺序（`public` 方法在前、`private` 方法在后）属于固定规则，不跟随项目既有乱序
 2. 行为变更同步补测试或更新测试
 3. 编辑完成后清理未使用 import
 4. **刻意简化的已知天花板**用注释标记：`// ponytail: 全局锁，吞吐量不够时改账户级锁`
@@ -59,7 +59,7 @@ license: MIT
 |---|---|
 | `./references/core-rules.md` | 核心规则详细说明与代码示例 |
 | `./references/naming-conventions.md` | 命名规范（Java / DB / 泛型 / 注解） |
-| `./references/coding-standards.md` | 格式、注释、Lombok、record、集合、Optional |
+| `./references/coding-standards.md` | 格式、类成员排列顺序（public 在前、private 在后）、注释、Lombok、record、集合、Optional |
 | `./references/exception-logging.md` | 异常分类、ErrorCodes、i18n、日志级别与写法（全局异常处理的权威定义） |
 | `./references/security.md` | 参数校验、SQL 注入、XSS、CSRF、敏感数据 |
 | `./references/database.md` | 表设计、索引、SQL、分页、事务、批量操作、连接池 |
@@ -86,6 +86,7 @@ license: MIT
 - [ ] 守卫式写法：先拒绝非法输入，正常流程平直（core-rules.md §1）
 - [ ] 复用项目已有工具 / 标准库 / 已安装依赖，不加新东西（core-rules.md §2、§8、§9）
 - [ ] 硬性规则优先于项目现有风格（见「核心规则」优先级）
+- [ ] 类成员按可见性排列：`public` 方法在前，`private` 方法在后（coding-standards.md「类成员排列顺序」）
 
 **交付前**
 - [ ] 对照本次涉及领域的参考文件自查改动

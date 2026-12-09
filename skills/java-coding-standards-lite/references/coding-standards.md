@@ -39,6 +39,54 @@ private static final String USER_NOT_FOUND = "USER_NOT_FOUND";
 - `protected` 只在明确面向继承扩展时使用
 - record / DTO / VO / Command / Response 必须放在独立 `.java` 文件中，归属 dto / domain / vo 等对应包。禁止作为内部类塞进 Service 或 Controller。仅当类型与外部类有强耦合的实现细节（如 Builder 内部状态）时才允许 private static inner class
 
+## 类成员排列顺序
+
+读者进入类先看对外契约，再看实现细节。同一类内按下列顺序自上而下排列：
+
+1. 静态常量（`static final`）
+2. 静态变量
+3. 实例字段
+4. 构造器
+5. `public` 方法（含 `@Override` 的 public 方法）
+6. `protected` 方法
+7. 包级私有（default）方法
+8. `private` 方法
+9. 内部类、内部枚举
+
+- 字段在前、方法在后：字段是状态声明，不属于「private 在 public 之上」的问题
+- 禁止 `private` 方法出现在任何 `public` / `protected` 方法上方，即使它只被紧邻的 public 方法调用
+- 同一可见性区块内：public 方法按调用方使用顺序或业务流程排列；private 方法按被调用的先后排列
+- 项目 Checkstyle / formatter 已定义成员顺序时以工具配置为准；未配置时按本节执行
+- 新建类必须遵守。给已有类新增方法时插入对应可见性区块；已有类本身乱序且本次需要修改时，一并重排该类并在说明中告知
+
+```java
+// ❌ private 方法在 public 方法上方：读者先看到实现细节
+public class OrderService {
+    public Order createOrder(OrderCreateCommand cmd) { ... }
+
+    private Order buildOrder(OrderCreateCommand cmd) { ... }
+
+    public Order getOrder(Long id) { ... }
+}
+
+// ✅ public 在前，private 收尾
+public class OrderService {
+    private static final int MAX_RETRY_COUNT = 3;
+
+    private final OrderRepository orderRepository;
+
+    public Order createOrder(OrderCreateCommand cmd) {
+        return orderRepository.save(buildOrder(cmd));
+    }
+
+    public Order getOrder(Long id) {
+        return orderRepository.findById(id).orElseThrow();
+    }
+
+    private Order buildOrder(OrderCreateCommand cmd) { ... }
+}
+```
+
 ## 方法设计
 
 - 单一职责；过长、嵌套深、需要多段注释时拆分
