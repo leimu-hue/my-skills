@@ -37,7 +37,8 @@
       "ref": "main",
       "// paths": "写目录=自动同步其下所有技能；写单个技能目录=只同步该技能；也可用 { path, as } 改名",
       "paths": [
-        "skills/frontend-design"
+        "skills/frontend-design",
+        "skills/skill-creator"
       ]
     },
     {
@@ -66,7 +67,7 @@
       ]
     },
     {
-      "// repo": "Matt Pocock 的技能库（mattpocock/skills），这里只同步 productivity 分类下的 grill-me",
+      "// repo": "Matt Pocock 的技能库（mattpocock/skills），这里只同步 productivity 分类下的 grill-me 与 grilling",
       "name": "mattpocock-skills",
       "repo": "https://github.com/mattpocock/skills.git",
       "ref": "main",

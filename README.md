@@ -36,7 +36,7 @@
 | `react-best-practices` | React / Next.js 性能优化指南（来自 Vercel Engineering），覆盖组件、数据获取、包体优化等 | 远端 | ✓ |
 | `readonly-db-query` | 只读数据库查询 CLI，支持 SQLite / MySQL / PostgreSQL，三层防护拒绝写操作，多库配置 | 本地 | ✓ |
 | `rust-coding-guide` | Rust 编码与审查指南，涵盖所有权/借用、unsafe、异步/并发、取消安全、错误处理、性能、Trait 设计 | 本地 | - |
-| `skill-creator` | Skill 创建辅助工具，包含评估、打包、改进描述等脚本 | 本地 | - |
+| `skill-creator` | Skill 创建辅助工具，包含评估、打包、改进描述等脚本 | 远端 | - |
 | `skill-creator-rule` | 创建、编写、更改技能需要遵守的规约 | 本地 | - |
 | `stop-slop-zh` | 去除中文文本里的 AI 生成痕迹，让散文、文案、博客等更自然、更像真人写 | 本地 | ✓ |
 | `unit-integration-testing` | 单元测试与集成测试，提供可复制模板与 Java/仓颉测试 API 事实 | 本地 | ✓ |
